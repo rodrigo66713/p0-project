@@ -1,4 +1,6 @@
-from config import LLM_VERSION
+from config import load_config
+
+config = load_config();
 
 SYSTEM_PROMPT = """
 Um estudante de Sistemas de Informação enviará uma lista de atividades escolares nas mensagens seguintes.
@@ -32,7 +34,7 @@ def prepare_payload(activities, history):
         ]
 
     return {
-        "model": LLM_VERSION,
+        "model": config["LLM_VERSION"],
         "messages": [*messages],
         "stream": False,
         "temperature": 0
