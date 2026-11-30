@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-def config():
+def load_config():
     config = {
         "LLM_API_HOST": os.getenv("LLM_API_HOST"), 
         "LLM_API_KEY": os.getenv("LLM_API_KEY"),
@@ -12,7 +12,7 @@ def config():
 
     missing = [
         key for key, value in config.items()
-        if not value or value.strip()
+        if not value or not value.strip()
     ]
 
     if missing: 
