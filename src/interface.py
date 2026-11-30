@@ -14,7 +14,11 @@ def categorization(activities, history):
 
     payload = prepare_payload(activities, history)
 
-    response = send_request(payload)
+    try:
+        response = send_request(payload)
+
+    except gr.Error as error:
+        raise error
 
     return process_response(response)
 
