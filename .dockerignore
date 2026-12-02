@@ -6,6 +6,6 @@ README.md
 .git
 .venv
 __pycache__/
-.pytests_cache/
+.pytest_cache/
 *.pyc
 Dockerfile
