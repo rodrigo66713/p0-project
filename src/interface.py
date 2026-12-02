@@ -1,10 +1,10 @@
 import gradio as gr
 
-from input_handler import validate_input
-from prompt import prepare_payload
+from src.prompt import prepare_payload, validate_input
 from llm_client import send_request
-from response_handler import process_response
 
+def process_response(response):
+    return response.choices[0].message.content
 
 def categorization(activities, history):
     activities = validate_input(activities)

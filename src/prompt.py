@@ -26,6 +26,17 @@ Corrija qualquer erro de sintaxe digitado na entrada.
 
 """
 
+def validate_input(activities):
+    if not isinstance(activities, str):
+        return None
+
+    activities = activities.strip()
+
+    if not activities:
+        return None
+
+    return activities
+
 def prepare_payload(activities, history):
     messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
