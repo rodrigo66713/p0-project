@@ -1,7 +1,7 @@
 import openai
 import gradio as gr
 
-from config import load_config
+from src.config import load_config
 
 config = load_config()
 
@@ -16,11 +16,11 @@ def send_request(payload):
     try: 
         return client.chat.completions.create(**payload)
 
-    except openai.APIConnectionError:
-        raise gr.Error("Não foi possível se conectar ao servidor.")
-    
     except openai.APITimeoutError:
         raise gr.Error("O servidor demorou demais a responder. Tente novamente.")
+
+    except openai.APIConnectionError:
+        raise gr.Error("Não foi possível se conectar ao servidor.")
 
     except openai.AuthenticationError:
         raise gr.Error("Não foi possível autenticar ao servidor. Verifique se as credenciais informadas são válidas.")
@@ -40,4 +40,4 @@ def send_request(payload):
 
     except openai.APIError as e:
         print(e)
-        raise gr.Error(f"Ocorreu um erro inesperado ao tentar se comunicar com a LLM. HTTP: {e.status_code}")
+        raise gr.Error(f"Ocorreu um erro inesperado ao tentar se comunicar com a LLM.")
