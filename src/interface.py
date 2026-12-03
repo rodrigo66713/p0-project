@@ -1,7 +1,7 @@
 import gradio as gr
 
 from src.prompt import prepare_payload, validate_input
-from llm_client import send_request
+from src.llm_client import send_request
 
 def process_response(response):
     return response.choices[0].message.content
