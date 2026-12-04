@@ -12,6 +12,12 @@ Sua tarefa é analisar cada atividade e categorizá-la em um dos seguintes segme
 - Apresentações: atividades que envolvam apresentar conteúdos oralmente ou visualmente, como seminários, exposições e apresentações de trabalhos.
 - Outros: atividades que não se enquadrem adequadamente nas categorias anteriores.
 
+Além da categorização em segmentos, classifique cada atividade individualmente nos seguintes níveis: 
+
+- Fácil: Demandam pouco tempo ou esforço para serem realizadas;
+- Mediano: Demandam esforço considerável, mas não possuem nível de dificuldade elevados;
+- Difícil: Grau de esforço e dificuldade elevados para a resolução;
+
 Classifique cada atividade individualmente, preservando sua descrição original.
 
 Retorne os resultados organizados por categoria, utilizando listas. Não invente atividades nem omita itens da lista original.
