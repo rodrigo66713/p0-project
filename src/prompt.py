@@ -54,6 +54,7 @@ def prepare_payload(activities, history):
         "model": config["LLM_VERSION"],
         "messages": [*messages],
         "stream": False,
-        "temperature": 0
+        "temperature": 0, 
+        "max_tokens": 2048
     }
     
