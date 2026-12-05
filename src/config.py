@@ -1,6 +1,8 @@
 import os 
 from dotenv import load_dotenv
 
+from src.logger import logger
+
 load_dotenv()
 
 def load_config():
@@ -16,8 +18,12 @@ def load_config():
     ]
 
     if missing: 
+        logger.error(f"Configurações ausentes ou vazias: {", ".join(missing)}")
+    
         raise ValueError(
             f"Configurações ausentes ou vazias: {", ".join(missing)}"
         )
+
+    logger.info("As configurações foram carregadas corretamente.")
 
     return config

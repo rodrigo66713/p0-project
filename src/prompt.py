@@ -1,4 +1,5 @@
 from src.config import load_config
+from src.logger import logger
 
 config = load_config();
 
@@ -34,13 +35,16 @@ Corrija qualquer erro de sintaxe digitado na entrada.
 
 def validate_input(activities):
     if not isinstance(activities, str):
+        logger.error("A informação enviada não é do tipo 'string'.")
         return None
 
     activities = activities.strip()
 
     if not activities:
+        logger.error("A lista de atividades está vazia.")
         return None
 
+    logger.info("A lista de atividades foi validada com sucesso.")
     return activities
 
 def prepare_payload(activities, history):
@@ -49,6 +53,8 @@ def prepare_payload(activities, history):
             *history,
             {"role": "user", "content": activities}
         ]
+
+    logger.info("O payload foi preparado com sucesso.")
 
     return {
         "model": config["LLM_VERSION"],
