@@ -113,8 +113,10 @@ Ative o ambiente virtual:
 **Windows:**
 
 ```bash
-venv\Scripts\activate.ps1
+(Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& "c:\Users\rodrigo\Documents\TrendsAI - Capacitação\p0-project\.venv\Scripts\Activate.ps1")
 ```
+
+Esse comando configura temporariamente a política de execução de scripts do PowerShell e ativa o ambiente virtual Python (.venv) do projeto na sessão atual.
 
 **Linux:**
 
@@ -209,6 +211,8 @@ A interface será disponibilizada no endereço e na porta definidos nas configur
 
 - **Outros**
 - Nenhuma atividade.
+
+Para finalizar a execução, abra o terminal e pressione a combinação `CTRL + C`. A execução deve ser finalizada instantaneamente.
 
 ## Tratamento de erros e registros
 
