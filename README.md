@@ -1,90 +1,289 @@
-# Projeto P0: Primeiro Fluxo de LLM
+# Categorização Automática de Atividades
 
-## Problema  
+Aplicação desenvolvida em Python para realizar a categorização automática de atividades escolares utilizando um Large Language Model (LLM).
 
-Um aluno de Sistemas de Informação busca classificar a lista de avaliações recebidas pelos professores nas seguintes categorias:
+O sistema recebe uma lista de atividades informada pelo usuário e utiliza um modelo de linguagem para classificá-las em quatro grupos: **Escritas**, **Práticas**, **Apresentações** e **Outros**.
 
-- Avaliações escritas;
-- Avaliações práticas;
-- Apresentações;
-- Outros;
+O sistema as classifica, também, cada atividade individual nos seguintes graus de dificuldade: **Fácil**, **Mediano** e **Difícil**.
 
-### Justificativa
+A aplicação utiliza o Gradio para disponibilizar uma interface interativa e se comunica com qualquer servidor de LLM compatível com a interface da OpenAI por meio de uma API compatível com o SDK da OpenAI.
 
-O uso de uma LLM, nesse caso, é justificável, tendo em vista que ela é capaz de interpretar as atividades recebidas, e segregá-las nas seções supracitadas. Com isso, busca-se eliminar a necessidade do professor especificar qual tipo de atividade será delegada ao aluno, além de facilitar a organização do aluno, abrindo portas para o aluno saber quais são os tipos de atividade os quais ele deve priorizar ao longo de seu período letivo.
+## Objetivo
+
+Facilitar a organização de atividades escolares por meio da inteligência artificial, automatizando sua classificação de acordo com a finalidade principal de cada atividade.
+
+### Categorias
+
+#### Tipos de Atividade
+
+- **Escritas:** atividades que envolvam produzir textos, responder questões, elaborar relatórios, resumos ou realizar pesquisas escritas.
+- **Práticas:** atividades que envolvam o desenvolvimento de projetos práticos em computadores, como a implementação de programas.
+- **Apresentações:** atividades que envolvam apresentar conteúdos oralmente ou visualmente, como seminários, exposições e apresentações de trabalhos.
+- **Outros:** atividades que não se enquadrem adequadamente nas categorias anteriores.
+
+#### Níveis de dificuldade
+
+- **Fácil:** atividades que demandam menos tempo e esforço para serem realizadas.
+- **Mediano:** atividades que demandam esforço considerável, mas não possuem grau de dificuldade elevado.
+- **Difícil:** atividades que possuem graus de esforço e dificuldade elevados para a resolução;
+
+## Tecnologias utilizadas
+
+| Tecnologia | Finalidade |
+| --- | --- |
+| Python 3.15.2 | Linguagem de programação |
+| Gradio | Construção da interface interativa |
+| OpenAI SDK | Comunicação com a API compatível com a interface da OpenAI |
+| python-dotenv | Carregamento das variáveis de ambiente |
+| pytest | Execução dos testes automatizados |
+| Docker | Containerização da aplicação |
+| Git e GitHub | Versionamento e hospedagem do código |
+
+## Estrutura do projeto
+
+A aplicação foi organizada em módulos, separando as responsabilidades para facilitar a manutenção e a evolução do código.
+
+```text
+projeto/
+│
+├── src
+│   ├──__init__.py
+│   ├── config.py
+│   ├── prompt.py
+│   ├── llm_client.py
+│   ├── interface.py
+│   ├── logger.py
+│   ├── main.py
+│
+├── tests/
+│   ├── __init__.py
+│   ├── test_client.py
+│   ├── test_config.py
+│   ├── test_interface.py
+│   └── test_prompt.py
+│
+├── .env.example
+├── .gitignore
+├── requirements.txt
+├── Dockerfile
+└── README.md
+```
+
+### Responsabilidades dos módulos
+
+- **config.py:** carrega e disponibiliza as configurações definidas nas variáveis de ambiente.
+- **prompt.py:** realiza o tratamento da entrada e prepara as instruções e a solicitação que serão encaminhadas ao modelo.
+- **llm_client.py:** gerencia a comunicação com a API da LLM e trata as respostas e possíveis falhas da requisição.
+- **interface.py:** gerencia o processamento das respostas, a interface visual e a integração entre os módulos por meio da função `categorization()`.
+- **logger.py:** configura e registra os logs de execução da aplicação.
+- **main.py:** inicializa a interface principal do programa.
+
+## Requisitos
+
+Antes de executar o projeto, certifique-se de possuir:
+
+- Python 3.12 ou acima;
+- pip;
+- Docker (caso opte pela execução em container);
+- Acesso à qualquer provedor de LLM compatível com a interface da OpenAI;
+- Credenciais e informações necessárias para acessar a API da LLM.
 
 ## Instalação
 
-### Pré-requisitos
+### 1. Clone o repositório
 
-Para fazer a instalação da ferramenta, é necessário estar instalado o Docker e o Git Bash
-
-- Siga as instruções para a instalação do [Docker](https://www.docker.com/products/docker-desktop/).
-- Siga as instruções para a instalação do [Git Bash](https://git-scm.com/install/).
-
-### Configuração
-
-**1.** Clone o repositório no seu dispositivo
-
-``` bash
+```bash
 git clone https://github.com/rodrigo66713/p0-project.git
 ```
 
-**2.** Acesse a pasta do repositório
+Entre no diretório do projeto:
 
-``` bash
+```bash
 cd p0-project
 ```
 
-**3.** Configure as variáveis de ambiente:
+### 2. Crie um ambiente virtual
 
-Na pasta do projeto, crie um arquivo ``.env``, tomando como referência o ``.env.example``. Configure as credenciais necessárias para a inicialização do projeto.
-
-### Execução
-
-**1.** Construa a imagem Docker:
-
-Com o Docker Desktop em execução, execute os seguinte comando.
-
-``` cmd
-docker build -t categorizacao 
+```bash
+python -m venv venv
 ```
 
-**2.** Inicialize o container:
+Ative o ambiente virtual:
 
-``` cmd
-docker run --env-file .env categorizacao 
+**Windows:**
+
+```bash
+venv\Scripts\activate.ps1
 ```
 
-Após esses passos, a ferramenta estará disponível para a utilização.
+**Linux:**
 
-## Relatório de Desenvolvimento do Projeto
+```bash
+source venv/bin/activate
+```
 
-Durante as etapas iniciais de desenvolvimento, considerei a utilização de uma LLM executada localmente, com o objetivo de reduzir os custos de operação da aplicação. Para isso, utilizei o modelo **Llama 3.2 1B**, por meio do Ollama.
+### 3. Instale as dependências
 
-Entretanto, durante os testes, identifiquei algumas limitações importantes nessa abordagem. O modelo apresentava baixa precisão nas respostas, além de consumir uma quantidade considerável de recursos computacionais, tornando sua execução pouco eficiente e comprometendo o desempenho do dispositivo. Dessa forma, concluí que a utilização de uma LLM local não seria adequada para os objetivos do projeto.
+```bash
+pip install -r requirements.txt
+```
 
-Diante dessas dificuldades, optei pela migração para a API do **Google Gemini**. Minha escolha foi motivada principalmente pela disponibilidade de uma modalidade gratuita que, apesar de possuir limites de utilização, permitia o acesso a modelos mais precisos sem custos de operação. Além disso, sua integração apresentava menor complexidade.
+## Configuração
 
-Essa mudança exigiu a substituição da SDK do Ollama pela SDK do Gemini, além da adaptação da estrutura de comunicação com o modelo. Como resultado, observei melhorias significativas na precisão das respostas e no tempo de processamento das requisições, além da eliminação do consumo de recursos computacionais locais associado à execução da LLM.
+As configurações devem ser definidas em um arquivo `.env`, criado a partir do modelo disponibilizado no repositório.
 
-Posteriormente, realizei uma nova migração, dessa vez para a infraestrutura disponibilizada pela própria instituição. Foi disponibilizado um servidor Ollama, acessível internamente pelo ambiente de execução da aplicação, utilizando o modelo **Qwen 3.5 9B**.
+### 1. Crie o arquivo `.env`
 
-A decisão foi motivada principalmente pela questão financeira, uma vez que os custos de utilização da API do Gemini seriam de minha responsabilidade, enquanto a instituição já disponibilizava uma infraestrutura própria para a execução de modelos de linguagem.
+```bash
+cp .env.example .env
+```
 
-Para realizar essa integração, precisei adaptar novamente a comunicação com o modelo. Inicialmente, tentei utilizar a biblioteca `requests` para realizar as requisições diretamente ao servidor, mas essa abordagem não apresentou os resultados esperados. Após identificar que o servidor disponibilizado era compatível com a API da OpenAI, optei pela utilização da SDK oficial da OpenAI. Essa escolha permitiu aproveitar sua estrutura de comunicação sem depender dos serviços ou modelos da própria OpenAI, mantendo o servidor Ollama institucional como responsável pelo processamento das requisições.
+No Windows, também é possível copiar o arquivo manualmente.
 
-A comunicação entre a aplicação e o servidor institucional é realizada por meio de um endereço interno, definido através de uma variável de ambiente e utilizado durante a inicialização do container.
+### 2. Configure as variáveis de ambiente
 
-Em relação aos resultados, observei que o modelo institucional apresentou uma qualidade de respostas semelhante à alternativa anterior. Entretanto, identifiquei algumas limitações operacionais, principalmente a indisponibilidade ocasional do servidor e o elevado tempo de processamento, presente em todas as requisições realizadas.
+Preencha o arquivo `.env` com as informações correspondentes ao ambiente de execução:
 
-Apesar dessas limitações, defini a utilização da infraestrutura institucional como a solução definitiva para o projeto, principalmente por eliminar os custos de utilização de serviços externos e permitir o aproveitamento dos recursos disponibilizados pela própria instituição.
+```env
+SERVER_NAME=YOUR_SERVER_NAME
+SERVER_PORT=YOUR_SERVER_PORT
+LLM_API_HOST=YOUR_URL_HOST
+LLM_API_KEY=YOUR_API_KEY
+LLM_VERSION=YOUR_LLM_VERSION
+```
 
-### Uso de Inteligência Artificial
+| Variável | Descrição |
+| --- | --- |
+| `SERVER_NAME` | Endereço no qual a aplicação será disponibilizada |
+| `SERVER_PORT` | Porta utilizada pela interface |
+| `LLM_API_HOST` | Endereço do servidor institucional da LLM |
+| `LLM_API_KEY` | Credencial utilizada na comunicação com a API |
+| `LLM_VERSION` | Identificação do modelo de linguagem utilizado |
 
-Durante o desenvolvimento do projeto, utilizei ferramentas de inteligência artificial como apoio nas seguintes atividades:
+**Importante:** substitua os valores de exemplo pelas configurações fornecidas para o ambiente institucional. Não compartilhe credenciais nem publique o arquivo `.env` no repositório.
 
-1. **Engenharia de Prompt:** elaboração, estruturação e aprimoramento do conjunto de instruções (*prompt*) utilizado para orientar as respostas da LLM.
-2. **Revisão de código:** identificação de possíveis erros, análise de trechos de código e sugestões pontuais de melhoria.
-3. **Documentação:** revisão textual, correção gramatical e aprimoramento da clareza e organização da documentação do projeto.
-4. **Apoio ao aprendizado:** esclarecimento de dúvidas técnicas e compreensão do funcionamento de bibliotecas, ferramentas e tecnologias utilizadas no projeto.
+## Execução
+
+Após instalar as dependências e configurar as variáveis de ambiente, inicialize a aplicação:
+
+```bash
+python -m src.main
+```
+
+A interface será disponibilizada no endereço e na porta definidos nas configurações do ambiente.
+
+## Utilização
+
+1. Acesse a interface disponibilizada pela aplicação.
+2. Insira a lista de atividades escolares no campo de entrada.
+3. Envie a mensagem para iniciar o processamento.
+4. Aguarde a resposta do modelo.
+5. Consulte as atividades organizadas nas respectivas categorias.
+
+### Exemplo de entrada
+
+```text
+- Elaborar um resumo sobre redes de computadores.
+- Desenvolver um programa em Python.
+- Apresentar um seminário sobre segurança da informação.
+- Pesquisar sobre a história da computação.
+```
+
+### Exemplo de saída
+
+*Exemplo ilustrativo do formato esperado de categorização:*
+
+- **Escritas**
+- Elaborar um resumo sobre redes de computadores.
+  - Nível: Mediano
+- Pesquisar sobre a história da computação.
+  - Nível: Fácil
+
+- **Práticas**
+- Desenvolver um programa em Python.
+  - Nível: Mediano
+
+- **Apresentações**
+- Apresentar um seminário sobre segurança da informação.
+  - Nível: Mediano
+
+- **Outros**
+- Nenhuma atividade.
+
+## Tratamento de erros e registros
+
+A aplicação possui mecanismos de validação e tratamento de erros para evitar interrupções inesperadas durante sua execução.
+
+Entre as situações tratadas estão:
+
+- Entradas vazias ou inválidas;
+- Variáveis de ambiente ausentes ou inválidas;
+- Credenciais ausentes ou inválidas;
+- Indisponibilidade do servidor da LLM;
+- Falhas de comunicação;
+- Tempo limite excedido durante as requisições;
+- Respostas vazias ou inesperadas do modelo.
+
+Quando ocorre uma falha, a aplicação apresenta uma mensagem compreensível ao usuário e registra informações sobre o erro por meio do sistema de logs.
+
+Os registros não armazenam credenciais, tokens ou outras informações sensíveis.
+
+## Testes automatizados
+
+O projeto utiliza `pytest` para executar testes automatizados das funcionalidades locais.
+
+Os testes estão organizados de acordo com os módulos da aplicação:
+
+| Arquivo | Responsabilidade |
+| --- | --- |
+| `test_client.py` | Testes relacionados à comunicação com a LLM |
+| `test_config.py` | Testes de carregamento e validação das configurações |
+| `test_interface.py` | Testes relacionados ao processamento da interface |
+| `test_prompt.py` | Testes de validação e preparação das solicitações |
+
+As integrações externas são simuladas utilizando `Mock()` da biblioteca `unittest.mock`, permitindo verificar o comportamento da aplicação sem depender da disponibilidade do servidor institucional.
+
+Para executar os testes, utilize:
+
+```bash
+python -m pytest -v
+```
+
+## Execução com Docker
+
+O projeto também pode ser executado em um container Docker.
+
+### 1. Entre no diretório do projeto
+
+```bash
+cd p0-project
+```
+
+### 2. Construa a imagem
+
+```bash
+docker build -t categorizacao .
+```
+
+### 3. Execute o container
+
+```bash
+docker run --env-file .env categorizacao
+```
+
+A porta padrão exposta pelo `Dockerfile` é a `8080`. Para modificá-la, é necessária fazer a seguinte modificação:
+
+```docker
+EXPOSE CONTAINER_PORT
+```
+
+Substitua `CONTAINER_PORT` pela porta a qual você gostaria de expor o container.
+
+## Segurança
+
+Para proteger as informações de acesso e configuração:
+
+- As credenciais devem ser armazenadas em variáveis de ambiente;
+- O arquivo `.env` não deve ser versionado;
+- O arquivo `.env.example` contém apenas valores ilustrativos;
+- Os logs não devem armazenar informações sensíveis.
