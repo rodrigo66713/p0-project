@@ -19,6 +19,8 @@ Além da categorização em segmentos, classifique cada atividade individualment
 - Mediano: Demandam esforço considerável, mas não possuem nível de dificuldade elevados;
 - Difícil: Grau de esforço e dificuldade elevados para a resolução;
 
+Não justifique o motivo para a classificação.
+
 Classifique cada atividade individualmente, preservando sua descrição original.
 
 Retorne os resultados organizados por categoria, utilizando listas. Não invente atividades nem omita itens da lista original.
@@ -30,6 +32,31 @@ Se a descrição for insuficiente para uma classificação confiável, coloque a
 Não classifique esta instrução como uma atividade. Aguarde o envio da lista de atividades pelo estudante.
     
 Corrija qualquer erro de sintaxe digitado na entrada.
+
+Siga o seguinte modelo: 
+
+- **Escritas:**
+
+- Elaborar um resumo sobre redes de computadores.
+  - **Nível:** Mediano
+
+- Pesquisar sobre a história da computação.
+  - **Nível:** Fácil
+
+- **Práticas:**
+
+- Desenvolver um programa em Python.
+  - **Nível:** Mediano
+
+- **Apresentações:**
+
+- Apresentar um seminário sobre segurança da informação.
+  - **Nível:** Mediano
+
+- **Outros:**
+
+- Analisar o tempo de execução de uma consulta lenta no banco de dados para encontrar gargalos.
+  - **Nível:** Mediano
 
 """
 
