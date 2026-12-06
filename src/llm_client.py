@@ -48,5 +48,5 @@ def send_request(payload):
         raise gr.Error(f"Erro interno no servidor. HTTP: {e.status_code}")
 
     except openai.APIError as e:
-        logger.error(f"API Error: Ocorreu um erro inesperado ao tentar se comunicar com a LLM. HTTP: {e.status_code}.")
+        logger.error(f"API Error: Ocorreu um erro inesperado ao tentar se comunicar com a LLM.")
         raise gr.Error(f"Ocorreu um erro inesperado ao tentar se comunicar com a LLM.")
