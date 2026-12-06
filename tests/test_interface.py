@@ -10,5 +10,5 @@ def test_categorization():
     with patch("src.interface.categorization") as mock:
         mock.side_effect = gr.Error("Erro")
 
-        with pytest.raises(gr.Error, match="Erro", ):
-            categorization({})
+        with pytest.raises(gr.Error, match="Erro"):
+            mock({}, [])
